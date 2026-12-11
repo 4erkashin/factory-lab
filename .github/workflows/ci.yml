@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Get the pull request code
+        uses: actions/checkout@v7
+
+      - name: Placeholder check
+        run: |
+          echo "The repo has no code to check yet. This step always passes."
+          {
+            echo "### CI placeholder check passed"
+            echo "Commit checked: \`$GITHUB_SHA\`"
+            echo "Files in the repo: $(git ls-files | wc -l | tr -d ' ')"
+          } >> "$GITHUB_STEP_SUMMARY"
