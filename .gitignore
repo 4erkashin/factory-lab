@@ -1,0 +1,28 @@
+# Baseline .gitignore. The repo has no code yet.
+# Add a stack section (Node, Python, ...) when the first toolchain lands.
+
+# --- Secrets and local environment ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Claude Code local settings (personal, may hold secrets) ---
+.claude/settings.local.json
+
+# --- Logs and temp files ---
+*.log
+*.tmp
+tmp/
+
+# --- OS files ---
+.DS_Store
+Thumbs.db
+
+# --- Editors ---
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
