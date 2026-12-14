@@ -2,6 +2,8 @@
 
 Frozen: this file records the mockups and does not change.
 
+Self-contained: this folder (`docs/design/`) must survive a restart of the repo. Do not link to issues, PRs or other files in this repo. Put each rule here in full.
+
 Source of truth: the Figma draft `WxZ2wRIiooRsDx7RlMbZTe` ("altshift"), pulled on 2026-11-22. The live file is static and nobody can answer questions about it, so do not pull it again.
 
 - `figma.json`: the full node tree. Use it for exact values.
@@ -29,7 +31,7 @@ Not designed, so we design them ourselves: mobile, the dashboard empty state, th
 
 ## Layout
 
-All sizes below come from the 1440 px frames. Other screen widths are our own design ([#44](https://github.com/4erkashin/factory-lab/issues/44)) and are not in this spec.
+All sizes below come from the 1440 px frames. Other screen widths are our own design and are not in this spec.
 
 - Content width 1120 px, centered (160 px side padding).
 - Header: logo on the left. On the right, the progress text "N/5 applications generated", 5 dots, and a home icon button (40 × 40, 1 px border).
@@ -109,6 +111,6 @@ These frames contain bugs. Build what the "Handle" column says, not what the PNG
 | `application-generator-completed.png` | The header says 4/5 but shows 3 filled dots; the banner says "3 out of 5". | One count drives every indicator. |
 | `applications-6.png` | 6 letters, and the header says 5/5. | The letter count has no limit. From the 5th letter on, the progress shows 5/5. |
 | `application-generator-completed-goal-achieved.png` | An extra home button next to the logo. | Ignore it: one home button. |
-| `application-generator-loading-1-bonus-task.png`, `application-generator-loading-2-bonus-task.png`, `application-generator-completed.png` | The counter shows 0/1200 while the textarea has text. | The counter follows the input. Source of truth: [#19](https://github.com/4erkashin/factory-lab/issues/19). |
+| `application-generator-loading-1-bonus-task.png`, `application-generator-loading-2-bonus-task.png`, `application-generator-completed.png` | The counter shows 0/1200 while the textarea has text. | The counter follows the input. |
 | `application-generator-too-much-text.png` | "Copy to clipboard" shows with no letter. | Copy is disabled until a letter exists. |
-| `application-generator-too-much-text.png` | The inputs are empty, but the title says "Product manager, Apple". | The title comes from the input values, with "New application" as the fallback. Source of truth: [#19](https://github.com/4erkashin/factory-lab/issues/19). |
+| `application-generator-too-much-text.png` | The inputs are empty, but the title says "Product manager, Apple". | The title comes from the input values, with "New application" as the fallback. |
