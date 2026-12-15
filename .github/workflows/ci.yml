@@ -10,16 +10,26 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Get the pull request code
         uses: actions/checkout@v7
 
-      - name: Placeholder check
-        run: |
-          echo "The repo has no code to check yet. This step always passes."
-          {
-            echo "### CI placeholder check passed"
-            echo "Commit checked: \`$GITHUB_SHA\`"
-            echo "Files in the repo: $(git ls-files | wc -l | tr -d ' ')"
-          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Install pnpm from packageManager
+        uses: pnpm/action-setup@v6
+        with:
+          cache: true
+
+      - name: Install Node.js from engines.node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: package.json
+
+      - name: Install dependencies from the lockfile
+        run: pnpm install
+
+      - name: Type check
+        run: pnpm typecheck
+
+      - name: Build
+        run: pnpm build
