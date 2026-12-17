@@ -37,7 +37,6 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 
-# --- Lighthouse CI reports (the baseline is committed) ---
 .lighthouseci/
 
 # --- Vercel CLI local link ---
