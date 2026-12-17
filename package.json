@@ -6,7 +6,8 @@
     "dev": "next dev",
     "typecheck": "next typegen && tsc --noEmit",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "lighthouse": "lhci autorun && node scripts/update-lighthouse-baseline.mts"
   },
   "dependencies": {
     "next": "16.5.2",
@@ -14,6 +15,7 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@lhci/cli": "0.17.0",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",

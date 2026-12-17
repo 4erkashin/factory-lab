@@ -5,15 +5,21 @@ on:
     branches: [main]
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: ci-${{ github.head_ref }}
+  cancel-in-progress: true
 
 jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Get the pull request code
+      - name: Get the pull request branch
         uses: actions/checkout@v7
+        with:
+          ref: ${{ github.head_ref }}
 
       - name: Install pnpm from packageManager
         uses: pnpm/action-setup@v6
@@ -33,3 +39,14 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+      - name: Check the Lighthouse budgets and measure the baseline
+        run: pnpm lighthouse
+
+      - name: Commit the baseline when it moved
+        run: |
+          [ -z "$(git status --porcelain lighthouse-baseline.json)" ] && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --message "chore: update the Lighthouse baseline" lighthouse-baseline.json
+          git push
