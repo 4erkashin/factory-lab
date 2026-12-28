@@ -5,6 +5,7 @@ import measured from "@/snapshots.json";
 import { MetricCard } from "./metric-card";
 import { metrics } from "./metrics";
 import styles from "./page.module.css";
+import { SnapshotTable } from "./snapshot-table";
 
 const { baseline, latest, snapshots } = measured;
 
@@ -33,6 +34,8 @@ export default function Metrics() {
           />
         ))}
       </div>
+
+      <SnapshotTable metrics={metrics} snapshots={snapshots} />
     </main>
   );
 }
