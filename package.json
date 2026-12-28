@@ -10,7 +10,8 @@
     "lint": "next typegen && oxlint && prettier --check .",
     "build": "next build",
     "start": "next start",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "measure": "node scripts/measure.ts"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -23,6 +24,7 @@
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vercel/sandbox": "5.4.1",
+    "es-git": "0.7.0",
     "oxlint": "1.99.0",
     "oxlint-tsgolint": "7.1.2000",
     "prettier": "3.10.3",
