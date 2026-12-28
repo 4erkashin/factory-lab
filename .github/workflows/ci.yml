@@ -12,9 +12,16 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/setup@v3
-      - name: Lint and format
-        run: pnpm lint
-      - name: Type check
-        run: pnpm typecheck
-      - name: Build
-        run: pnpm build
+      - name: Give each command its own .next folder
+        run: |
+          cp --archive --link . ../typecheck
+          cp --archive --link . ../build
+      - parallel:
+          - name: Lint and format
+            run: pnpm lint
+          - name: Type check
+            run: pnpm typecheck
+            working-directory: ../typecheck
+          - name: Build
+            run: pnpm build
+            working-directory: ../build
