@@ -1,1 +1,3 @@
+engineStrict: true
 saveExact: true
+verifyDepsBeforeRun: error
