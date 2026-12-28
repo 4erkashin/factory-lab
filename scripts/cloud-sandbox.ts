@@ -20,6 +20,7 @@ export async function startCloudSandbox(pullRequest: string) {
   const sandbox = await Sandbox.getOrCreate({
     name: nameSandbox(pullRequest),
     fetch: fetchThroughProxy,
+    image: "vercel/sandbox/node:26",
     source: {
       type: "git",
       url: `https://github.com/4erkashin/${repository}.git`,
