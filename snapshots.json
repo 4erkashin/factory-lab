@@ -1,0 +1,112 @@
+{
+  "baseline": {
+    "title": "Check the code with Oxlint (#18)",
+    "linesOfCode": 69,
+    "typeCheckMilliseconds": 609,
+    "lintMilliseconds": 412,
+    "formatCheckMilliseconds": 595,
+    "buildMilliseconds": 3903,
+    "javaScriptDownloadBytes": 137171
+  },
+  "latest": {
+    "title": "Show the codebase's speed and size at /metrics",
+    "linesOfCode": 584,
+    "typeCheckMilliseconds": 647,
+    "lintMilliseconds": 450,
+    "formatCheckMilliseconds": 869,
+    "buildMilliseconds": 3811,
+    "javaScriptDownloadBytes": 137212
+  },
+  "snapshots": [
+    {
+      "title": "Show the codebase's speed and size at /metrics",
+      "linesOfCode": 584,
+      "typeCheckMilliseconds": 647,
+      "lintMilliseconds": 450,
+      "formatCheckMilliseconds": 869,
+      "buildMilliseconds": 3811,
+      "javaScriptDownloadBytes": 137212
+    },
+    {
+      "title": "Measure the codebase's speed and size",
+      "linesOfCode": 347,
+      "typeCheckMilliseconds": 594,
+      "lintMilliseconds": 460,
+      "formatCheckMilliseconds": 848,
+      "buildMilliseconds": 3764,
+      "javaScriptDownloadBytes": 137210
+    },
+    {
+      "title": "Make a link to a missing page a type error",
+      "linesOfCode": 215,
+      "typeCheckMilliseconds": 625,
+      "lintMilliseconds": 431,
+      "formatCheckMilliseconds": 745,
+      "buildMilliseconds": 3851,
+      "javaScriptDownloadBytes": 137210
+    },
+    {
+      "title": "Run the checks side by side",
+      "linesOfCode": 214,
+      "typeCheckMilliseconds": 629,
+      "lintMilliseconds": 421,
+      "formatCheckMilliseconds": 691,
+      "buildMilliseconds": 3792,
+      "javaScriptDownloadBytes": 137210
+    },
+    {
+      "title": "Lint a fresh clone and check every pull request",
+      "linesOfCode": 214,
+      "typeCheckMilliseconds": 559,
+      "lintMilliseconds": 399,
+      "formatCheckMilliseconds": 652,
+      "buildMilliseconds": 3478,
+      "javaScriptDownloadBytes": 137210
+    },
+    {
+      "title": "Refuse to run with the wrong Node, pnpm or packages (#23)",
+      "linesOfCode": 214,
+      "typeCheckMilliseconds": 583,
+      "lintMilliseconds": 391,
+      "formatCheckMilliseconds": 632,
+      "buildMilliseconds": 3507,
+      "javaScriptDownloadBytes": 137210
+    },
+    {
+      "title": "Update Next.js, TypeScript, oxlint-tsgolint and pnpm (#22)",
+      "linesOfCode": 214,
+      "typeCheckMilliseconds": 574,
+      "lintMilliseconds": 386,
+      "formatCheckMilliseconds": 700,
+      "buildMilliseconds": 3672,
+      "javaScriptDownloadBytes": 137210
+    },
+    {
+      "title": "Run a pull request in a Vercel Sandbox (#20)",
+      "linesOfCode": 214,
+      "typeCheckMilliseconds": 671,
+      "lintMilliseconds": 448,
+      "formatCheckMilliseconds": 710,
+      "buildMilliseconds": 3885,
+      "javaScriptDownloadBytes": 137171
+    },
+    {
+      "title": "Teach agents how to write and verify code (#19)",
+      "linesOfCode": 69,
+      "typeCheckMilliseconds": 597,
+      "lintMilliseconds": 398,
+      "formatCheckMilliseconds": 621,
+      "buildMilliseconds": 3935,
+      "javaScriptDownloadBytes": 137171
+    },
+    {
+      "title": "Check the code with Oxlint (#18)",
+      "linesOfCode": 69,
+      "typeCheckMilliseconds": 609,
+      "lintMilliseconds": 412,
+      "formatCheckMilliseconds": 595,
+      "buildMilliseconds": 3903,
+      "javaScriptDownloadBytes": 137171
+    }
+  ]
+}

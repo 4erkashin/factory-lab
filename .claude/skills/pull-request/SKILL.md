@@ -1,6 +1,6 @@
 ---
 name: pull-request
-description: Open, stack or answer a pull request. Use before doing any of these on GitHub.
+description: Open, stack, update or answer a pull request. Use before doing any of these on GitHub.
 ---
 
 Agents are signed in to GitHub as the owner of this repo.
@@ -9,7 +9,9 @@ Pull requests and comments go through a GitHub App instead, `lab-implementer`.
 
 ## Open
 
-1. Push the branch and open the pull request as the app.
+1. If the code changed, commit it, run `pnpm measure`
+   and add the new `snapshots.json` to the same commit.
+2. Push the branch and open the pull request as the app.
    The owner can't approve one opened under their own name.
 
    ```sh
@@ -22,7 +24,7 @@ Pull requests and comments go through a GitHub App instead, `lab-implementer`.
 
    For one that sits on another, add `-f 'inputs[onto]=claude/lower-branch'`.
 
-2. The command prints nothing, even if the workflow fails later.
+3. The command prints nothing, even if the workflow fails later.
    Check that the pull request is there.
 
 ## Stack
@@ -41,6 +43,11 @@ The owner approves and merges from the bottom.
 After each merge, fetch before changing anything:
 GitHub usually rebases the ones above, but not always.
 Then check that each one lists only the files it should touch.
+
+## Update
+
+A push that changes any line removes an approval, even in `snapshots.json`.
+Look at the reviews right before pushing.
 
 ## Answer
 

@@ -1,0 +1,34 @@
+.page {
+  --text: #101828;
+  --quiet-text: #475467;
+  --quiet-mark: #98a2b3;
+  --surface: #f2f4f7;
+  --accent: #099250;
+
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1rem 0.5rem;
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+.page h1 {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.page > p {
+  margin: 0.25rem 0 1.5rem;
+  color: var(--quiet-text);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: 1rem;
+}

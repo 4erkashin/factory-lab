@@ -1,4 +1,4 @@
-import { rmSync } from "node:fs";
+import { rmSync, writeFileSync } from "node:fs";
 
 import { listCommitsBackTo } from "./commits.ts";
 import {
@@ -34,4 +34,10 @@ for (const commit of commits) {
   rmSync(folder, { recursive: true });
 }
 
+const measured = {
+  baseline: snapshots.at(-1),
+  latest: snapshots[0],
+  snapshots,
+};
+writeFileSync("snapshots.json", JSON.stringify(measured, null, 2) + "\n");
 console.table(snapshots);
