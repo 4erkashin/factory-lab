@@ -1,3 +1,66 @@
+## Before writing code
+
+Look up how the current official docs of the framework and its libraries
+solve the task, and start from that, not from memory.
+Where the code does it differently,
+say why in one line of the pull request description.
+
+Plan the work as a stack of small pull requests,
+each with at most one new idea of the framework or a service.
+Order them the way a person goes through the feature, starting at the bottom.
+Each one must run on its own and say what doesn't work yet.
+The bottom one shows the plan,
+and each one above makes a part of it real.
+Never add something that nothing uses yet.
+
+## Code
+
+The code is the spec: a newcomer should follow it from the first line down.
+
+- Start function names with a verb, and use a tool's own words for its things.
+- Handle the simple cases first and return early, then the main case.
+- Use `const`, and `await` with `try` and `catch`, never promise chains.
+- Give a function what it needs through its arguments.
+- Use a typed library or an exported type
+  where a command or a value would otherwise be plain text.
+- Write only what this pull request needs, not what a later one will.
+- Keep pages plain: no clever wiring just for convenience.
+- Skip comments.
+  Only when the reason lies outside the code, add a short `/** */`
+  with the why and a link.
+  A wildcard or a regex also gets examples that match and that don't.
+
+## Design
+
+Build what `docs/design/spec.md` says.
+For what it leaves open, such as motion and phones,
+take [Emil Kowalski](https://github.com/emilkowalski/skills)
+and [Linear](https://linear.app) as the examples to follow.
+A tap shows its result at once, before the server answers.
+
+When there is a choice to make,
+show up to four really different options on one page to try on a phone.
+For exact values, add sliders and a "Copy values" button.
+
+## Pull request descriptions
+
+Say what the change is and where it fits, in about two short sentences.
+Add a link or a command if there is something to see.
+Assume the reader hasn't seen earlier changes, and never write "you".
+Name the one new idea on its own line, "**New idea:** …", or write "none".
+
+How it works belongs in the code.
+If a line would still leave a reviewer stuck, fix the line first,
+and explain it only if that fails.
+
+Open, stack and answer pull requests with the `pull-request` skill.
+
+## Markdown files
+
+In `.md` files, put each sentence on its own line, in lists too.
+Break a sentence longer than 80 characters where a reader would pause,
+because they are reviewed on a phone.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
