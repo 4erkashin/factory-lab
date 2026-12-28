@@ -7,7 +7,7 @@
     "dev": "next dev",
     "dev:cloud-sandbox": "node scripts/dev-cloud-sandbox.ts",
     "typecheck": "next typegen && tsc --build . scripts",
-    "lint": "oxlint && prettier --check .",
+    "lint": "next typegen && oxlint && prettier --check .",
     "build": "next build",
     "start": "next start",
     "format": "prettier --write ."
