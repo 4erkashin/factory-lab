@@ -1,6 +1,6 @@
 ---
 name: pull-request
-description: Open, stack, update or answer a pull request. Use before doing any of these on GitHub.
+description: Open, stack, preview, update or answer a pull request. Use before doing any of these on GitHub.
 ---
 
 Agents are signed in to GitHub as the owner of this repo.
@@ -48,6 +48,19 @@ The owner approves and merges from the bottom.
 After each merge, fetch before changing anything:
 GitHub usually rebases the ones above, but not always.
 Then check that each one lists only the files it should touch.
+
+## Preview
+
+To let someone try a change, add the label `preview`.
+In a stack, only the top pull request gets it,
+so move the label when the stack grows.
+
+```sh
+gh api -X POST repos/{owner}/{repo}/issues/1/labels -f 'labels[]=preview'
+```
+
+The pull request then shows a "View deployment" button,
+and every later push updates what it opens.
 
 ## Update
 

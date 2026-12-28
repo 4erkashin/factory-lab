@@ -1,0 +1,36 @@
+name: Preview
+
+on:
+  pull_request:
+    types: [labeled, synchronize]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: contains(github.event.pull_request.labels.*.name, 'preview')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: preview-${{ github.event.pull_request.number }}
+      url: ${{ steps.vercel.outputs.url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.head_ref }}
+      - uses: pnpm/setup@v3
+        with:
+          install: false
+      - uses: vercel/authenticate-cli-action@v1.0.0
+        with:
+          team: ${{ vars.VERCEL_ORG_ID }}
+      - id: vercel
+        run: |
+          url=$(pnpm dlx vercel@69.10.0 deploy --project factory-lab)
+          echo "url=$url" >> "$GITHUB_OUTPUT"
