@@ -7,15 +7,18 @@ Agents are signed in to GitHub as the owner of this repo.
 So never approve, submit a review or merge: it would count as the owner's.
 Pull requests and comments go through a GitHub App instead, `lab-implementer`.
 
+Run the commands below inside the repo:
+`gh` fills in `{owner}` and `{repo}` by itself.
+
 ## Open
 
-1. If the code changed, commit it, run `pnpm measure`
-   and add the new `snapshots.json` to the same commit.
+1. Commit the change.
+   Run `pnpm measure` only when the owner asks for it.
 2. Push the branch and open the pull request as the app.
    The owner can't approve one opened under their own name.
 
    ```sh
-   gh api -X POST repos/4erkashin/factory-lab/actions/workflows/open-pull-request.yml/dispatches \
+   gh api -X POST repos/{owner}/{repo}/actions/workflows/open-pull-request.yml/dispatches \
      -f ref=main \
      -f 'inputs[branch]=claude/example' \
      -f 'inputs[title]=Add an example' \
@@ -26,14 +29,16 @@ Pull requests and comments go through a GitHub App instead, `lab-implementer`.
 
 3. The command prints nothing, even if the workflow fails later.
    Check that the pull request is there.
+4. Turn on auto-merge with squash, so the owner's approval merges it.
+   Skip this in a stack, where GitHub doesn't allow it.
 
 ## Stack
 
 Use GitHub's own stacks, listed from the bottom up:
 
 ```sh
-gh api -X POST repos/4erkashin/factory-lab/stacks --input - <<< '{"pull_requests":[1,2]}'
-gh api -X POST repos/4erkashin/factory-lab/stacks/STACK/add --input - <<< '{"pull_requests":[3]}'
+gh api -X POST repos/{owner}/{repo}/stacks --input - <<< '{"pull_requests":[1,2]}'
+gh api -X POST repos/{owner}/{repo}/stacks/STACK/add --input - <<< '{"pull_requests":[3]}'
 ```
 
 To insert one in the middle, send a `POST` to `stacks/STACK/unstack`,
@@ -46,13 +51,13 @@ Then check that each one lists only the files it should touch.
 
 ## Update
 
-A push that changes any line removes an approval, even in `snapshots.json`.
+A push that changes any line removes an approval.
 Look at the reviews right before pushing.
 
 ## Answer
 
 ```sh
-gh api -X POST repos/4erkashin/factory-lab/actions/workflows/comment.yml/dispatches \
+gh api -X POST repos/{owner}/{repo}/actions/workflows/comment.yml/dispatches \
   -f ref=main \
   -f 'inputs[pull_request]=1' \
   -f 'inputs[reply_to]=COMMENT_ID' \
