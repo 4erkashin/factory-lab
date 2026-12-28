@@ -9,15 +9,24 @@
     "javaScriptDownloadBytes": 137171
   },
   "latest": {
-    "title": "Show the codebase's speed and size at /metrics",
-    "linesOfCode": 584,
-    "typeCheckMilliseconds": 647,
-    "lintMilliseconds": 450,
-    "formatCheckMilliseconds": 869,
-    "buildMilliseconds": 3811,
+    "title": "List the measured changes on the metrics page",
+    "linesOfCode": 657,
+    "typeCheckMilliseconds": 626,
+    "lintMilliseconds": 428,
+    "formatCheckMilliseconds": 850,
+    "buildMilliseconds": 3821,
     "javaScriptDownloadBytes": 137212
   },
   "snapshots": [
+    {
+      "title": "List the measured changes on the metrics page",
+      "linesOfCode": 657,
+      "typeCheckMilliseconds": 626,
+      "lintMilliseconds": 428,
+      "formatCheckMilliseconds": 850,
+      "buildMilliseconds": 3821,
+      "javaScriptDownloadBytes": 137212
+    },
     {
       "title": "Show the codebase's speed and size at /metrics",
       "linesOfCode": 584,
