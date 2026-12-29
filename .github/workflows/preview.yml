@@ -2,7 +2,7 @@ name: Preview
 
 on:
   pull_request:
-    types: [labeled, synchronize, closed]
+    types: [labeled, unlabeled, synchronize, closed]
 
 permissions:
   contents: write
@@ -24,7 +24,9 @@ jobs:
       - run: git push --force origin "HEAD:refs/heads/$PREVIEW_BRANCH"
 
   delete:
-    if: github.event.action == 'closed' && contains(github.event.pull_request.labels.*.name, 'preview')
+    if: >-
+      (github.event.action == 'closed' && contains(github.event.pull_request.labels.*.name, 'preview')) ||
+      (github.event.action == 'unlabeled' && github.event.label.name == 'preview')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
