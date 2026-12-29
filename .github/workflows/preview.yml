@@ -2,7 +2,7 @@ name: Preview
 
 on:
   pull_request:
-    types: [labeled, unlabeled, synchronize, closed]
+    types: [labeled, unlabeled, synchronize, closed, reopened]
 
 permissions:
   contents: write
@@ -14,21 +14,21 @@ env:
 
 jobs:
   update:
-    if: github.event.action != 'closed' && contains(github.event.pull_request.labels.*.name, 'preview')
+    if: >-
+      github.event.pull_request.state == 'open' &&
+      contains(github.event.pull_request.labels.*.name, 'preview')
     runs-on: ubuntu-latest
-    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: refs/pull/${{ github.event.pull_request.number }}/head
       - run: git push --force origin "HEAD:refs/heads/$PREVIEW_BRANCH"
 
   delete:
     if: >-
-      (github.event.action == 'closed' && contains(github.event.pull_request.labels.*.name, 'preview')) ||
-      (github.event.action == 'unlabeled' && github.event.label.name == 'preview')
+      github.event.action == 'unlabeled' && github.event.label.name == 'preview' ||
+      github.event.action == 'closed' && contains(github.event.pull_request.labels.*.name, 'preview')
     runs-on: ubuntu-latest
-    timeout-minutes: 5
     steps:
       - run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$PREVIEW_BRANCH"
         env:
